@@ -11,6 +11,6 @@ namespace Relaciones_Avanzadas.Models
         public int Creditos { get; set; }
 
         // Relación con la tabla intermedia
-        public virtual ICollection<Inscripcion> Inscripciones { get; set; } = new List<Inscripcion>();
+        public virtual ICollection<Inscripcion> Inscripciones { get; set; } = new List<Inscripcion>(); //
     }
 }
