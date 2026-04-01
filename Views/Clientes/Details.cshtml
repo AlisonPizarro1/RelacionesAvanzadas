@@ -1,0 +1,69 @@
+﻿@model Relaciones_Avanzadas.Models.Cliente
+@{
+    ViewData["Title"] = "Ficha del Cliente";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <!-- Tarjeta de Información del Cliente -->
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 rounded-4 mb-4">
+                <div class="card-body text-center p-5">
+                    <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 shadow" style="width: 80px; height: 80px;">
+                        <i class="fa-solid fa-building fa-2x"></i>
+                    </div>
+                    <h3 class="fw-bold text-dark">@Model.Nombre</h3>
+                    <p class="text-muted mb-4"><i class="fa-solid fa-envelope me-2"></i>@Model.Email</p>
+                    
+                    <div class="d-grid gap-2">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning fw-bold shadow-sm">Editar Datos</a>
+                        <a asp-action="Index" class="btn btn-light border shadow-sm">Volver a Clientes</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel de Historial de Pedidos -->
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-white border-bottom-0 pt-4 pb-0 px-4">
+                    <h4 class="fw-bold text-primary"><i class="fa-solid fa-clock-rotate-left me-2"></i>Historial de Pedidos</h4>
+                </div>
+                <div class="card-body p-4">
+                    @if (Model.Pedidos != null && Model.Pedidos.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Nro. Pedido</th>
+                                        <th>Fecha de Emisión</th>
+                                        <th class="text-end">Total Facturado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var pedido in Model.Pedidos)
+                                    {
+                                        <tr>
+                                            <td class="fw-bold text-secondary">#@pedido.Id</td>
+                                            <td>@pedido.FechaPedido.ToString("dd/MM/yyyy HH:mm")</td>
+                                            <td class="text-end fw-bold text-success">Bs. @pedido.Total.ToString("N2")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-secondary text-center rounded-3 border-0 py-4">
+                            <i class="fa-solid fa-box-open fa-3x text-muted mb-3 d-block"></i>
+                            <h5 class="text-muted">Este cliente aún no tiene pedidos registrados.</h5>
+                            <a asp-controller="Pedidos" asp-action="Create" class="btn btn-primary mt-2">Crear su primer pedido</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

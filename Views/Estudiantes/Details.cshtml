@@ -1,0 +1,56 @@
+﻿@model Relaciones_Avanzadas.Models.Estudiante
+@{
+    ViewData["Title"] = "Kardex Estudiantil";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg border-0 overflow-hidden">
+        <div class="card-header bg-dark text-white p-4">
+            <div class="d-flex align-items-center">
+                <div class="bg-info rounded-circle p-3 me-3 text-dark">
+                    <i class="fa-solid fa-graduation-cap fa-2x"></i>
+                </div>
+                <div>
+                    <h3 class="mb-0 fw-bold">@Model.Nombre</h3>
+                    <span class="badge bg-light text-dark">@Model.Carrera</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-body p-4">
+            <h5 class="fw-bold text-secondary mb-3"><i class="fa-solid fa-book-open me-2"></i>Cursos Inscritos (N:M)</h5>
+            
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped">
+                    <thead class="table-secondary">
+                        <tr>
+                            <th>Materia / Curso</th>
+                            <th class="text-center">Créditos</th>
+                            <th>Fecha de Inscripción</th>
+                            <th class="text-center">Estado Académico</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var insc in Model.Inscripciones)
+                        {
+                            <tr>
+                                <td class="fw-bold">@insc.Curso.Nombre</td>
+                                <td class="text-center">@insc.Curso.Creditos</td>
+                                <td>@insc.FechaInscripcion.ToString("dd/MM/yyyy")</td>
+                                <td class="text-center">
+                                    <span class="badge @(insc.Estado == "Activo" ? "bg-success" : "bg-secondary") px-3">
+                                        @insc.Estado
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-4 pt-3 border-top d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning px-4">Editar Perfil</a>
+                <a asp-action="Index" class="btn btn-outline-secondary">Volver al Listado</a>
+            </div>
+        </div>
+    </div>
+</div>

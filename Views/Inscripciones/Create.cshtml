@@ -1,0 +1,54 @@
+﻿@model Relaciones_Avanzadas.Models.Inscripcion
+@{
+    ViewData["Title"] = "Matriculación";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-header bg-dark text-info text-center py-4 rounded-top-4">
+                <i class="fa-solid fa-graduation-cap fa-3x mb-3 text-info"></i>
+                <h4 class="mb-0 fw-bold">Inscribir Estudiante en Curso</h4>
+            </div>
+            
+            <div class="card-body p-4 p-md-5 bg-light">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger shadow-sm"></div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="EstudianteId" class="form-label fw-bold text-secondary">Estudiante</label>
+                        <div class="input-group shadow-sm">
+                            <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-user-graduate text-info"></i></span>
+                            <select asp-for="EstudianteId" class="form-select border-start-0 fw-bold" asp-items="ViewBag.EstudianteId"></select>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="CursoId" class="form-label fw-bold text-secondary">Materia / Curso</label>
+                        <div class="input-group shadow-sm">
+                            <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-book text-info"></i></span>
+                            <select asp-for="CursoId" class="form-select border-start-0 fw-bold" asp-items="ViewBag.CursoId"></select>
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <label asp-for="Estado" class="form-label fw-bold text-secondary">Estado Académico</label>
+                        <div class="input-group shadow-sm">
+                            <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-chart-line text-info"></i></span>
+                            <select asp-for="Estado" class="form-select border-start-0 fw-bold">
+                                <option value="Activo">🟢 Activo</option>
+                                <option value="Completado">🔵 Completado</option>
+                                <option value="Retirado">🔴 Retirado</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-3">
+                        <button type="submit" class="btn btn-info btn-lg fw-bold text-white shadow-sm">Confirmar Inscripción</button>
+                        <a asp-controller="Estudiantes" asp-action="Index" class="btn btn-outline-secondary btn-lg shadow-sm">Volver al Kardex</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

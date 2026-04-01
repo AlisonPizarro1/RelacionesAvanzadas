@@ -1,0 +1,52 @@
+﻿@model Relaciones_Avanzadas.Models.Usuario
+@{
+    ViewData["Title"] = "Nuevo Registro";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-10">
+        <div class="card shadow-lg border-0">
+            <div class="card-header bg-dark text-info py-3">
+                <h4 class="mb-0 fw-bold text-center"><i class="fa-solid fa-user-plus me-2"></i>Registrar Usuario y Perfil</h4>
+            </div>
+            <div class="card-body p-5">
+                <form asp-action="Create">
+                    <div class="row">
+                        <div class="col-md-6 border-end">
+                            <h5 class="text-primary mb-4 border-bottom pb-2">Datos de Cuenta</h5>
+                            <div class="mb-3">
+                                <label asp-for="Nombre" class="form-label fw-bold">Nombre de Usuario</label>
+                                <input asp-for="Nombre" class="form-control form-control-lg" placeholder="Ej: joel_axel" />
+                            </div>
+                            <div class="mb-3">
+                                <label asp-for="Email" class="form-label fw-bold">Correo Institucional</label>
+                                <input asp-for="Email" type="email" class="form-control form-control-lg" placeholder="ejemplo@univalle.edu" />
+                            </div>
+                        </div>
+                        <div class="col-md-6 ps-4">
+                            <h5 class="text-success mb-4 border-bottom pb-2">Información Personal</h5>
+                            <div class="mb-3">
+                                <label name="direccion" class="form-label fw-bold">Dirección de Domicilio</label>
+                                <input name="direccion" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label name="telefono" class="form-label fw-bold">Teléfono / WhatsApp</label>
+                                <input name="telefono" class="form-control" required />
+                            </div>
+                            <div class="mb-3">
+                                <label name="fechaNacimiento" class="form-label fw-bold">Fecha de Nacimiento</label>
+                                <input name="fechaNacimiento" type="date"
+                                       max="@DateTime.Now.ToString("yyyy-MM-dd")"
+                                       class="form-control" required />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2 mt-5">
+                        <button type="submit" class="btn btn-info btn-lg fw-bold shadow">Finalizar Registro Combinado</button>
+                        <a asp-action="Index" class="btn btn-link text-muted">Volver al listado de usuarios</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>  
+</div>

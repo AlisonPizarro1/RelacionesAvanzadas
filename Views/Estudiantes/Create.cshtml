@@ -1,0 +1,36 @@
+﻿@model Relaciones_Avanzadas.Models.Estudiante
+@{
+    ViewData["Title"] = "Nuevo Estudiante";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow-lg border-0 rounded-3">
+            <div class="card-header bg-primary text-white py-3">
+                <h4 class="mb-0 text-center"><i class="fas fa-user-graduate me-2"></i>Registrar Estudiante</h4>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Nombre" class="form-label fw-bold">Nombre Completo</label>
+                        <input asp-for="Nombre" class="form-control" placeholder="Nombre del alumno" />
+                        <span asp-validation-for="Nombre" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Carrera" class="form-label fw-bold">Carrera</label>
+                        <input asp-for="Carrera" class="form-control" placeholder="Ej. Ingeniería de Sistemas" />
+                        <span asp-validation-for="Carrera" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">Guardar Estudiante</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar y volver</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

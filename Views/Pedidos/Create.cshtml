@@ -1,0 +1,43 @@
+﻿@model Relaciones_Avanzadas.Models.Pedido
+@{
+    ViewData["Title"] = "Nuevo Pedido";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-header bg-warning text-dark text-center py-4 rounded-top-4">
+                <i class="fa-solid fa-cart-shopping fa-3x mb-3 text-dark opacity-75"></i>
+                <h4 class="mb-0 fw-bold">Registrar Nuevo Pedido</h4>
+            </div>
+            
+            <div class="card-body p-4 p-md-5 bg-light">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger shadow-sm"></div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="ClienteId" class="form-label fw-bold text-secondary text-uppercase small">Seleccionar Cliente</label>
+                        <div class="input-group shadow-sm">
+                            <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-building text-warning"></i></span>
+                            <select asp-for="ClienteId" class="form-select border-start-0 fw-bold" asp-items="ViewBag.ClienteId"></select>
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <label asp-for="Total" class="form-label fw-bold text-secondary text-uppercase small">Monto Subtotal</label>
+                        <p class="text-muted small mb-2"><i class="fa-solid fa-circle-info me-1"></i>El sistema calculará el Total con IVA (+13%) automáticamente.</p>
+                        <div class="input-group input-group-lg shadow-sm">
+                            <span class="input-group-text bg-success text-white fw-bold">Bs.</span>
+                            <input asp-for="Total" type="number" step="0.01" class="form-control" placeholder="0.00" required />
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-3">
+                        <button type="submit" class="btn btn-warning btn-lg fw-bold shadow-sm">Generar Pedido Calculado</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-lg shadow-sm">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

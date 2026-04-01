@@ -1,0 +1,35 @@
+﻿@model Relaciones_Avanzadas.Models.Pedido
+@{
+    ViewData["Title"] = "Eliminar Pedido";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-header bg-danger text-white text-center py-4 rounded-top-4">
+                <i class="fa-solid fa-trash-can fa-3x mb-3 shadow-sm rounded-circle p-3 bg-white text-danger"></i>
+                <h4 class="mb-0 fw-bold">¿Eliminar Pedido #@Model.Id?</h4>
+            </div>
+            
+            <div class="card-body p-5 text-center bg-light">
+                <h4 class="fw-bold text-dark mb-1">Cliente: @Model.Cliente.Nombre</h4>
+                <p class="text-success fs-3 fw-bold mb-4">Total: Bs. @Model.Total.ToString("N2")</p>
+
+                <div class="alert alert-warning border-start border-warning border-4 text-start shadow-sm mb-5">
+                    <i class="fa-solid fa-circle-info me-2 text-warning"></i>
+                    <strong>Atención:</strong> Esta acción borrará permanentemente la venta y afectará el historial del cliente.
+                </div>
+
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-grid gap-3">
+                        <button type="submit" class="btn btn-danger btn-lg shadow-sm fw-bold">
+                            Confirmo, Eliminar
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary btn-lg shadow-sm fw-bold">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

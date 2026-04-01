@@ -1,0 +1,45 @@
+﻿@model Relaciones_Avanzadas.Models.Cliente
+@{
+    ViewData["Title"] = "Editar Registro";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-header bg-warning text-dark text-center py-3 rounded-top-4">
+                <h4 class="mb-0 fw-bold"><i class="fa-solid fa-pen-to-square me-2"></i>Actualizar Datos del Cliente</h4>
+            </div>
+            <div class="card-body p-4 p-md-5">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger shadow-sm"></div>
+                    
+                    <!-- Campo oculto obligatorio para no perder el ID -->
+                    <input type="hidden" asp-for="Id" />
+                    
+                    <div class="mb-4">
+                        <label asp-for="Nombre" class="form-label fw-bold text-secondary">Nombre Completo</label>
+                        <div class="input-group input-group-lg shadow-sm">
+                            <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-user text-muted"></i></span>
+                            <input asp-for="Nombre" class="form-control border-start-0" />
+                        </div>
+                        <span asp-validation-for="Nombre" class="text-danger small fw-bold"></span>
+                    </div>
+
+                    <div class="mb-5">
+                        <label asp-for="Email" class="form-label fw-bold text-secondary">Correo Electrónico</label>
+                        <div class="input-group input-group-lg shadow-sm">
+                            <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-envelope text-muted"></i></span>
+                            <input asp-for="Email" class="form-control border-start-0" />
+                        </div>
+                        <span asp-validation-for="Email" class="text-danger small fw-bold"></span>
+                    </div>
+
+                    <div class="d-grid gap-3">
+                        <button type="submit" class="btn btn-warning btn-lg fw-bold shadow">Guardar Cambios</button>
+                        <a asp-action="Index" class="btn btn-light btn-lg border shadow-sm text-secondary fw-bold">Cancelar y Volver</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

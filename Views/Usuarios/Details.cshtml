@@ -1,0 +1,74 @@
+﻿@model Relaciones_Avanzadas.Models.Usuario
+@{
+    ViewData["Title"] = "Identidad del Usuario";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <!-- Cabecera con Gradiente -->
+                <div class="bg-dark text-white p-4 d-flex align-items-center">
+                    <div class="bg-info rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px;">
+                        <i class="fa-solid fa-user-shield fa-2x text-dark"></i>
+                    </div>
+                    <div>
+                        <h2 class="mb-0 fw-bold">@Model.Nombre</h2>
+                        <span class="badge bg-info text-dark mt-1 px-3">Usuario del Sistema</span>
+                    </div>
+                </div>
+
+                <div class="card-body p-5">
+                    <div class="row">
+                        <!-- Columna: Datos de Cuenta -->
+                        <div class="col-md-6 border-end pe-4">
+                            <h5 class="text-primary fw-bold mb-4 border-bottom pb-2">Datos de Acceso</h5>
+                            
+                            <div class="mb-3">
+                                <small class="text-muted d-block fw-bold text-uppercase">ID de Sistema</small>
+                                <span class="fs-5 text-dark">@Model.Id</span>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <small class="text-muted d-block fw-bold text-uppercase">Correo Institucional</small>
+                                <span class="fs-5 text-dark"><i class="fa-solid fa-envelope text-primary me-2"></i>@Model.Email</span>
+                            </div>
+                        </div>
+
+                        <!-- Columna: Datos Personales (Perfil) -->
+                        <div class="col-md-6 ps-4">
+                            <h5 class="text-success fw-bold mb-4 border-bottom pb-2">Información Personal</h5>
+                            
+                            @if (Model.Perfil != null)
+                            {
+                                <div class="mb-3">
+                                    <small class="text-muted d-block fw-bold text-uppercase">Teléfono de Contacto</small>
+                                    <span class="fs-5 text-dark"><i class="fa-solid fa-phone text-success me-2"></i>@Model.Perfil.Telefono</span>
+                                </div>
+                                <div class="mb-3">
+                                    <small class="text-muted d-block fw-bold text-uppercase">Fecha de Nacimiento</small>
+                                    <span class="fs-5 text-dark"><i class="fa-solid fa-calendar text-success me-2"></i>@Model.Perfil.FechaNacimiento.ToString("dd/MM/yyyy")</span>
+                                </div>
+                                <div class="mb-3">
+                                    <small class="text-muted d-block fw-bold text-uppercase">Dirección</small>
+                                    <span class="fs-5 text-dark"><i class="fa-solid fa-map-location-dot text-success me-2"></i>@Model.Perfil.Direccion</span>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="alert alert-warning border-0 rounded-3">
+                                    <i class="fa-solid fa-triangle-exclamation me-2"></i>Este usuario no tiene un perfil asociado.
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-footer bg-light p-4 text-end">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-dark fw-bold px-4 me-2">Editar Registro</a>
+                    <a asp-action="Index" class="btn btn-outline-secondary px-4">Regresar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

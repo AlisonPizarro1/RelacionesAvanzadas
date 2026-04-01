@@ -1,0 +1,34 @@
+﻿@model Relaciones_Avanzadas.Models.Curso
+@{
+    ViewData["Title"] = "Nuevo Curso";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow-lg border-0 rounded-3">
+            <div class="card-header bg-success text-white py-3">
+                <h4 class="mb-0 text-center"><i class="fas fa-book me-2"></i>Nueva Materia</h4>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Nombre" class="form-label fw-bold">Nombre de la Materia</label>
+                        <input asp-for="Nombre" class="form-control" placeholder="Ej. Programación III" />
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Creditos" class="form-label fw-bold">Créditos / Puntaje</label>
+                        <input asp-for="Creditos" type="number" class="form-control" />
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg">Registrar Curso</button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

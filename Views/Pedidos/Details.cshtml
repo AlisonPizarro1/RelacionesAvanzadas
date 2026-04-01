@@ -1,0 +1,53 @@
+﻿@model Relaciones_Avanzadas.Models.Pedido
+@{
+    ViewData["Title"] = "Detalle del Pedido";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+            <div class="bg-dark text-white p-4 d-flex align-items-center">
+                <div class="bg-warning rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px;">
+                    <i class="fa-solid fa-file-invoice-dollar fa-2x text-dark"></i>
+                </div>
+                <div>
+                    <h2 class="mb-0 fw-bold">Pedido #@Model.Id</h2>
+                    <span class="badge bg-warning text-dark mt-1 px-3">Comprobante Generado</span>
+                </div>
+            </div>
+
+            <div class="card-body p-5">
+                <div class="row">
+                    <div class="col-md-6 border-end pe-4">
+                        <h5 class="text-primary fw-bold mb-4 border-bottom pb-2">Datos del Cliente</h5>
+                        <div class="mb-3">
+                            <small class="text-muted d-block fw-bold text-uppercase">Nombre Completo</small>
+                            <span class="fs-5 text-dark fw-bold">@Model.Cliente.Nombre</span>
+                        </div>
+                        <div class="mb-3">
+                            <small class="text-muted d-block fw-bold text-uppercase">Correo de Contacto</small>
+                            <span class="fs-6 text-dark"><i class="fa-solid fa-envelope text-primary me-2"></i>@Model.Cliente.Email</span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 ps-4">
+                        <h5 class="text-success fw-bold mb-4 border-bottom pb-2">Datos de Facturación</h5>
+                        <div class="mb-3">
+                            <small class="text-muted d-block fw-bold text-uppercase">Fecha de Emisión</small>
+                            <span class="fs-6 text-dark"><i class="fa-solid fa-calendar-day text-success me-2"></i>@Model.FechaPedido.ToString("dd/MM/yyyy HH:mm")</span>
+                        </div>
+                        <div class="mb-3 mt-4 p-3 bg-light rounded-3 text-center border">
+                            <small class="text-muted d-block fw-bold text-uppercase mb-1">Total (IVA 13%)</small>
+                            <span class="fs-3 text-success fw-bold">Bs. @Model.Total.ToString("N2")</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-footer bg-light p-4 text-end">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning fw-bold px-4 me-2">Modificar</a>
+                <a asp-action="Index" class="btn btn-outline-secondary px-4">Volver a la Lista</a>
+            </div>
+        </div>
+    </div>
+</div>
